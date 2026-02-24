@@ -1,0 +1,95 @@
+<div class="container my-4">
+	<div class="card shadow-sm">
+		<div class="card-body">
+			<h2 class="mb-4">Nouvelle suggestion</h2>
+
+			<form #suggestionForm="ngForm" (ngSubmit)="onSubmit(suggestionForm)">
+				<div class="mb-3">
+					<label for="title" class="form-label">Titre</label>
+					<input
+						id="title"
+						name="title"
+						type="text"
+						class="form-control"
+						[(ngModel)]="model.title"
+						#title="ngModel"
+						required
+						minlength="5"
+						pattern="^[A-Z][a-zA-Z]*$"
+					/>
+					<div class="text-danger mt-1" *ngIf="title.invalid && (title.dirty || title.touched)">
+						<small *ngIf="title.errors?.['required']">Le titre est obligatoire.</small>
+						<small *ngIf="title.errors?.['minlength']">Le titre doit contenir au minimum 5 caractères.</small>
+						<small *ngIf="title.errors?.['pattern']">Le titre doit commencer par une majuscule et contenir uniquement des lettres.</small>
+					</div>
+				</div>
+
+				<div class="mb-3">
+					<label for="description" class="form-label">Description</label>
+					<textarea
+						id="description"
+						name="description"
+						rows="4"
+						class="form-control"
+						[(ngModel)]="model.description"
+						#description="ngModel"
+						required
+						minlength="30"
+					></textarea>
+					<div class="text-danger mt-1" *ngIf="description.invalid && (description.dirty || description.touched)">
+						<small *ngIf="description.errors?.['required']">La description est obligatoire.</small>
+						<small *ngIf="description.errors?.['minlength']">La description doit contenir au minimum 30 caractères.</small>
+					</div>
+				</div>
+
+				<div class="mb-3">
+					<label for="category" class="form-label">Catégorie</label>
+					<select
+						id="category"
+						name="category"
+						class="form-select"
+						[(ngModel)]="model.category"
+						#category="ngModel"
+						required
+					>
+						<option value="" disabled>Sélectionner une catégorie</option>
+						<option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+					</select>
+					<div class="text-danger mt-1" *ngIf="category.invalid && (category.dirty || category.touched)">
+						<small>La catégorie est obligatoire.</small>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6 mb-3">
+						<label for="date" class="form-label">Date</label>
+						<input
+							id="date"
+							name="date"
+							type="date"
+							class="form-control"
+							[(ngModel)]="model.date"
+							readonly
+						/>
+					</div>
+
+					<div class="col-md-6 mb-3">
+						<label for="status" class="form-label">Status</label>
+						<input
+							id="status"
+							name="status"
+							type="text"
+							class="form-control"
+							[(ngModel)]="model.status"
+							readonly
+						/>
+					</div>
+				</div>
+
+				<button type="submit" class="btn btn-primary" [disabled]="suggestionForm.invalid">
+					Soumettre
+				</button>
+			</form>
+		</div>
+	</div>
+</div>

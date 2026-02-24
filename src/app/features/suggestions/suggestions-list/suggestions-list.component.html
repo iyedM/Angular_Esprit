@@ -1,0 +1,77 @@
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Liste des suggestions</h2>
+
+    <span class="badge bg-secondary">
+      Total: {{ suggestions.length }}
+    </span>
+  </div>
+
+  <!-- Search -->
+  <div class="input-group mb-4">
+    <span class="input-group-text">🔎</span>
+    <input
+      class="form-control"
+        [(ngModel)]="searchText"
+      placeholder="Rechercher par titre ou catégorie..."
+    />
+        <a routerLink="/suggestions/new" class="btn btn-cta btn-sm px-3">
+            <i class="bi bi-plus-circle me-1"></i>New Idea
+    </a>
+  </div>
+
+  <!-- Cards -->
+  <div class="card mb-3 shadow-sm" *ngFor="let s of suggestions">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <h5 class="card-title mb-1">{{ s.title }}</h5>
+          <div class="small text-muted">
+            <span class="text-primary fw-semibold">{{ s.category }}</span>
+            <span class="mx-2">•</span>
+            <span>{{ s.date | date:'dd MMM yyyy' }}</span>
+          </div>
+        </div>
+
+        <span class="badge" [ngClass]="badgeClass(s.status)">
+          {{ statusLabel(s.status) }}
+        </span>
+      </div>
+
+      <p class="card-text mt-3">{{ s.description }}</p>
+
+      <div class="d-flex justify-content-between align-items-center">
+        <!-- Actions hidden if refused -->
+        <div *ngIf="s.status !== 'refusee'">
+          <button class="btn btn-primary me-2" (click)="like(s)">
+            👍 Like <span class="badge bg-light text-dark ms-1">{{ s.likes }}</span>
+          </button>
+
+          <button class="btn" [ngClass]="s.isFavorite ? 'btn-warning' : 'btn-outline-secondary'" (click)="toggleFav(s)">
+            {{ s.isFavorite ? '★ Favori' : '☆ Ajouter aux favoris' }}
+          </button>
+        </div>
+
+        <!-- Details -->
+        <a class="btn btn-outline-primary" [routerLink]="[s.id]">
+          Détails →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites list -->
+  <div class="mt-4">
+    <h4>Favoris</h4>
+    <div class="alert alert-info" *ngIf="suggestionsService.getFavorites().length === 0">
+      Aucun favori pour le moment.
+    </div>
+
+    <ul class="list-group" *ngIf="suggestionsService.getFavorites().length > 0">
+      <li class="list-group-item d-flex justify-content-between" *ngFor="let f of suggestionsService.getFavorites()">
+        <span>{{ f.title }}</span>
+        <a class="btn btn-sm btn-outline-primary" [routerLink]="[f.id]">Voir</a>
+      </li>
+    </ul>
+  </div>
+</div>

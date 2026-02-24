@@ -1,0 +1,15 @@
+body{
+    padding: 30px;
+    background-color: #ececec;
+}
+h1{
+    text-align: center;
+}
+
+.category{
+    color:blue
+}
+
+.card{
+    margin-bottom: 30px;
+}

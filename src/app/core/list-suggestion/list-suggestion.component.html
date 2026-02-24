@@ -1,0 +1,53 @@
+<body>
+<h1>Liste des suggestions</h1>
+
+    <div class="container-fluid">
+        <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+    </div>
+    <br>
+
+    <div *ngFor="let s of filteredSuggestions" class="card mb-3">
+    <div class="card-body">
+
+        <h5>{{ s.title }}</h5>
+        <h6 class="text-muted">
+        {{ s.category }} • {{ s.date | date:'dd MMM yyyy' }}
+        </h6>
+
+        <p>{{ s.description }}</p>
+
+        <span
+        class="badge"
+        [ngClass]="{
+            'bg-success': s.status === 'acceptee',
+            'bg-danger': s.status === 'refusee',
+            'bg-warning text-dark': s.status === 'en_attente'
+        }"
+        >
+        {{ s.status }}
+        </span>
+
+        <!-- Boutons visibles seulement si NON refusée -->
+        <div class="mt-3" *ngIf="s.status !== 'refusee'">
+        <button class="btn btn-primary me-2" (click)="likeSuggestion(s)">
+            <i class="fa-solid fa-thumbs-up"></i> Like ({{ s.likes }})
+        </button>
+
+        <button
+            class="btn btn-danger"
+            (click)="addToFavorites(s)"
+            [disabled]="s.isFavorite"
+        >
+            <i class="fa-solid fa-heart"></i>
+            {{ s.isFavorite ? 'Ajoutée' : 'Ajouter aux favoris' }}
+        </button>
+        </div>
+
+    </div>
+</div>
+
+
+</body>

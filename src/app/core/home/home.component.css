@@ -1,0 +1,228 @@
+/* ===== Hero Section ===== */
+.hero-section {
+  min-height: 85vh;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+  animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  position: relative;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.hero-actions .btn-primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hero-actions .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+.hero-actions .btn-outline-light {
+  border-radius: 50px;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.hero-actions .btn-outline-light:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Stats Section ===== */
+.stats-section {
+  background: #f8f9fa;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  color: #6366f1;
+}
+
+.stat-value {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #1e1b4b;
+}
+
+.stat-label {
+  color: #6b7280;
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+/* ===== How It Works ===== */
+.how-it-works {
+  background: #fff;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1, #c084fc);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+.step-card {
+  background: #f8f9fa;
+  border-radius: 16px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.12);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.step-icon {
+  font-size: 2.5rem;
+  color: #6366f1;
+  display: block;
+}
+
+/* ===== Categories ===== */
+.categories-section {
+  background: #f8f9fa;
+}
+
+.category-card {
+  background: #fff;
+  border-radius: 16px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  color: #1e1b4b;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.15);
+  color: #6366f1;
+}
+
+.category-icon {
+  font-size: 2.2rem;
+  color: #6366f1;
+}
+
+.category-card h6 {
+  font-weight: 600;
+  color: inherit;
+}
+
+/* ===== CTA Section ===== */
+.cta-section {
+  background: linear-gradient(135deg, #302b63, #6366f1);
+}
+
+.cta-section .btn-light {
+  border-radius: 50px;
+  font-weight: 600;
+  color: #6366f1;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cta-section .btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-actions .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .hero-actions .btn.me-3 {
+    margin-right: 0 !important;
+  }
+
+  .stat-value {
+    font-size: 1.8rem;
+  }
+}
